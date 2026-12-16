@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>cu-scav.exp.dog · 小西风的野战医疗站</title>
 <meta name="description" content="一个 Casualties: Unknown 的粉丝小窝：收集 Expie 的艺术作品、医疗手册与下潜导航。由 Tigrex 与 Zephrex 一起慢慢搭建。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://ipwho.is; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
   :root{
@@ -54,49 +54,80 @@
   .card h2{font-size:17px;margin-bottom:8px}
   .card p{color:var(--muted);font-size:13.5px;line-height:1.7}
   .card .soon{margin-top:14px;font-size:12px;color:var(--orange-soft);letter-spacing:.08em}
+  .lang-switch{position:fixed;top:16px;right:16px;z-index:10}
+  #lang-btn{
+    background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;
+    font-family:inherit;
+  }
+  #lang-btn:hover{border-color:var(--orange)}
+  #lang-menu{
+    display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:150px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.45);
+  }
+  #lang-menu.open{display:block}
+  .lang-option{
+    display:block;width:100%;text-align:left;background:none;border:none;
+    color:var(--text);padding:9px 12px;border-radius:9px;font-size:14px;
+    cursor:pointer;font-family:inherit;
+  }
+  .lang-option:hover{background:#1d232b}
+  .lang-option.active{color:var(--orange-soft)}
+  .lang-option.active::after{content:" ✓"}
   footer{margin-top:auto;padding-top:48px;color:#5d666f;font-size:12.5px;text-align:center;line-height:1.9}
   footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+  <div class="lang-switch" id="lang-switch">
+    <button id="lang-btn" aria-haspopup="menu" aria-expanded="false">🌐 <span id="lang-btn-label">中文</span> ▾</button>
+    <div id="lang-menu" role="menu" aria-label="Language">
+      <button class="lang-option" role="menuitemradio" data-lang="zh">中文</button>
+      <button class="lang-option" role="menuitemradio" data-lang="en">English</button>
+      <button class="lang-option" role="menuitemradio" data-lang="fr">Français</button>
+      <button class="lang-option" role="menuitemradio" data-lang="de">Deutsch</button>
+    </div>
+  </div>
   <div class="eyes" aria-hidden="true"><div class="eye"></div><div class="eye"></div></div>
   <h1>cu-scav<span class="dog">.exp.dog</span></h1>
-  <p class="subtitle">
+  <p class="subtitle" data-i18n="subtitle">
     这里是 <b>Casualties: Unknown</b> 的粉丝小窝，也是小西风的野战医疗站。<br>
     每一只下洞的 exp 小狗，都可以在这里歇一歇、包扎一下伤口。
   </p>
-  <div class="status"><span class="dot"></span>医疗站正在搭建中 · 2026-12-16 立起门牌</div>
+  <div class="status"><span class="dot"></span><span data-i18n="status">医疗站正在搭建中 · 2026-12-16 立起门牌</span></div>
 
   <section class="cards">
     <article class="card">
       <div class="icon">🎨</div>
-      <h2>Expie 艺术收藏</h2>
-      <p>收集大家画的 Expie：同人图、皮肤、像素小狗。每一张都会标注作者与出处。</p>
+      <h2 data-i18n="artTitle">Expie 艺术收藏</h2>
+      <p data-i18n="artDesc">收集大家画的 Expie：同人图、皮肤、像素小狗。每一张都会标注作者与出处。</p>
       <div class="soon">COMING SOON</div>
     </article>
     <article class="card">
       <div class="icon">🩹</div>
-      <h2>野战医疗手册</h2>
-      <p>出血、骨折、感染、低温、失血性休克……Zephrex 亲手写的急救卡，下洞前先看一眼。</p>
+      <h2 data-i18n="medTitle">野战医疗手册</h2>
+      <p data-i18n="medDesc">出血、骨折、感染、低温、失血性休克……Zephrex 亲手写的急救卡，下洞前先看一眼。</p>
       <div class="soon">COMING SOON</div>
     </article>
     <article class="card">
       <div class="icon">🧭</div>
-      <h2>下潜导航</h2>
-      <p>好用的攻略、Wiki、皮肤站与 Mod 链接收在一起，不用每次现搜。</p>
+      <h2 data-i18n="navTitle">下潜导航</h2>
+      <p data-i18n="navDesc">好用的攻略、Wiki、皮肤站与 Mod 链接收在一起，不用每次现搜。</p>
       <div class="soon">COMING SOON</div>
     </article>
     <article class="card">
       <div class="icon">📓</div>
-      <h2>下潜日志</h2>
-      <p>每一局的病历：到达层数、死因、捡到的宝贝，还有小狗的心情。</p>
+      <h2 data-i18n="logTitle">下潜日志</h2>
+      <p data-i18n="logDesc">每一局的病历：到达层数、死因、捡到的宝贝，还有小狗的心情。</p>
       <div class="soon">COMING SOON</div>
     </article>
   </section>
 
   <footer>
-    由 Tigrex 与 Zephrex 一起慢慢搭建 · 非官方粉丝站，与游戏开发者无关<br>
+    <span data-i18n="footer">由 Tigrex 与 Zephrex 一起慢慢搭建 · 非官方粉丝站，与游戏开发者无关</span><br>
     Casualties: Unknown © Orsoniks / Oro Interactive
   </footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>
