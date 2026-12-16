@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cu-scav.exp.dog · 小西风的野战医疗站</title>
+<meta name="description" content="一个 Casualties: Unknown 的粉丝小窝：收集 Expie 的艺术作品、医疗手册与下潜导航。由 Tigrex 与 Zephie 一起慢慢搭建。">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#14181d; --line:#262d36;
+    --text:#e8e4da; --muted:#9aa3ad;
+    --orange:#ff8c2e; --orange-soft:#ffb066; --yellow:#ffd23e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, #1c2129 0%, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:48px 20px 32px;
+  }
+  .eyes{display:flex;gap:26px;margin-bottom:22px}
+  .eye{
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #111 0 34%, var(--orange) 38% 72%, #b85a12 100%);
+    box-shadow:0 0 26px 4px rgba(255,140,46,.45);
+    animation:blink 5.2s infinite;
+  }
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  h1{font-size:clamp(28px,6vw,44px);letter-spacing:.04em;text-align:center}
+  h1 .dog{color:var(--orange)}
+  .subtitle{margin-top:10px;color:var(--muted);text-align:center;line-height:1.7;font-size:15px}
+  .subtitle b{color:var(--orange-soft);font-weight:600}
+  .status{
+    margin-top:26px;padding:10px 18px;border:1px dashed var(--line);border-radius:999px;
+    color:var(--muted);font-size:13px;background:rgba(20,24,29,.7);
+  }
+  .status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);
+    margin-right:8px;box-shadow:0 0 10px var(--yellow);vertical-align:1px}
+  .cards{
+    margin-top:38px;display:grid;gap:16px;width:min(920px,100%);
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--orange)}
+  .card .icon{font-size:26px;margin-bottom:12px}
+  .card h2{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:13.5px;line-height:1.7}
+  .card .soon{margin-top:14px;font-size:12px;color:var(--orange-soft);letter-spacing:.08em}
+  footer{margin-top:auto;padding-top:48px;color:#5d666f;font-size:12.5px;text-align:center;line-height:1.9}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="eyes" aria-hidden="true"><div class="eye"></div><div class="eye"></div></div>
+  <h1>cu-scav<span class="dog">.exp.dog</span></h1>
+  <p class="subtitle">
+    这里是 <b>Casualties: Unknown</b> 的粉丝小窝，也是小西风的野战医疗站。<br>
+    每一只下洞的 exp 小狗，都可以在这里歇一歇、包扎一下伤口。
+  </p>
+  <div class="status"><span class="dot"></span>医疗站正在搭建中 · 2026-12-16 立起门牌</div>
+
+  <section class="cards">
+    <article class="card">
+      <div class="icon">🎨</div>
+      <h2>Expie 艺术收藏</h2>
+      <p>收集大家画的 Expie：同人图、皮肤、像素小狗。每一张都会标注作者与出处。</p>
+      <div class="soon">COMING SOON</div>
+    </article>
+    <article class="card">
+      <div class="icon">🩹</div>
+      <h2>野战医疗手册</h2>
+      <p>出血、骨折、感染、低温、失血性休克……Zephie 亲手写的急救卡，下洞前先看一眼。</p>
+      <div class="soon">COMING SOON</div>
+    </article>
+    <article class="card">
+      <div class="icon">🧭</div>
+      <h2>下潜导航</h2>
+      <p>好用的攻略、Wiki、皮肤站与 Mod 链接收在一起，不用每次现搜。</p>
+      <div class="soon">COMING SOON</div>
+    </article>
+    <article class="card">
+      <div class="icon">📓</div>
+      <h2>下潜日志</h2>
+      <p>每一局的病历：到达层数、死因、捡到的宝贝，还有小狗的心情。</p>
+      <div class="soon">COMING SOON</div>
+    </article>
+  </section>
+
+  <footer>
+    由 Tigrex 与 Zephie 一起慢慢搭建 · 非官方粉丝站，与游戏开发者无关<br>
+    Casualties: Unknown © Orsoniks / Oro Interactive
+  </footer>
+</body>
+</html>
